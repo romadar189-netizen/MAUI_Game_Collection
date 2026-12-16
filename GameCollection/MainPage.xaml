@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameCollection.MainPage"
+             Title="Kolekcja gier">
+    <CollectionView x:Name="GamesCollection" Margin="16"
+                    SelectionMode="Single"
+                    SelectionChanged="OnGameSelected">
+        <CollectionView.Header>
+            <VerticalStackLayout Spacing="8" Padding="0,0,0,8">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="Moja kolekcja gier"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#172554" />
+            <Label Text="Zarządzaj swoimi grami i ocenami"
+                   FontSize="13"
+                   TextColor="#64748B" />
+        </VerticalStackLayout>
+
+        <Border Margin="0,12,0,0" Padding="14" BackgroundColor="White"
+                Stroke="#E2E8F0" StrokeThickness="1">
+            <VerticalStackLayout Spacing="9">
+                <Label Text="Dane gry" FontSize="18" FontAttributes="Bold" TextColor="#0F172A" />
+                <Entry x:Name="TitleEntry" Placeholder="Tytuł gry" />
+                <Picker x:Name="GenrePicker" Title="Wybierz gatunek" />
+                <Entry x:Name="RatingEntry" Placeholder="Ocena (1–10)" Keyboard="Numeric" />
+                <HorizontalStackLayout Spacing="8">
+                    <CheckBox x:Name="CompletedCheckBox" />
+                    <Label Text="Gra ukończona" VerticalOptions="Center" TextColor="#0F172A" />
+                </HorizontalStackLayout>
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0" Text="Zapisz" Clicked="OnSaveClicked"
+                            BackgroundColor="#2563EB" TextColor="White" />
+                    <Button Grid.Column="1" Text="Usuń" Clicked="OnDeleteClicked"
+                            BackgroundColor="#DC2626" TextColor="White" />
+                    <Button Grid.Column="2" Text="Wyczyść" Clicked="OnClearClicked"
+                            BackgroundColor="#475569" TextColor="White" />
+                </Grid>
+                <Label x:Name="StatusLabel" Text="" FontSize="12" TextColor="#B91C1C" />
+            </VerticalStackLayout>
+        </Border>
+
+                <SearchBar x:Name="SearchEntry" Placeholder="Szukaj gry według tytułu..."
+                           TextChanged="OnSearchTextChanged" />
+            </VerticalStackLayout>
+        </CollectionView.Header>
+                <CollectionView.EmptyView>
+                    <Label Text="Brak gier do wyświetlenia."
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           TextColor="#64748B" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,3" Padding="12" BackgroundColor="White"
+                                Stroke="#E2E8F0" StrokeThickness="1">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                <Label Text="{Binding Title}" FontAttributes="Bold"
+                                       FontSize="16" TextColor="#0F172A" />
+                                <Label Grid.Column="1" Text="{Binding Rating, StringFormat='★ {0}/10'}"
+                                       FontAttributes="Bold" TextColor="#D97706" />
+                                <Label Grid.Row="1" Text="{Binding Genre}"
+                                       FontSize="12" TextColor="#64748B" />
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding IsCompleted, Converter={StaticResource CompletedTextConverter}}"
+                                       FontSize="12" TextColor="#15803D" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+    </CollectionView>
+</ContentPage>
